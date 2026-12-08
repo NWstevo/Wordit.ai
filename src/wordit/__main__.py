@@ -12,7 +12,7 @@ BIBLE_FILE = Path("data/kjv.json")
 LOG_FILE = Path("decisions.log")
 
 
-def main(read_input=input) -> None:
+def main(read_input=input, log_file: Path = LOG_FILE) -> None:
     """Suggest verses from a sentence and show the approved ones."""
     bible = Bible.from_file(BIBLE_FILE)
     text = read_input(
@@ -27,7 +27,7 @@ def main(read_input=input) -> None:
 
         for candidate in candidates:
             review_candidate(candidate, ask=read_input)
-            log_decision(candidate, LOG_FILE)
+            log_decision(candidate, log_file)
             if candidate.status is Status.APPROVED:
                 print(f"LIVE: {candidate.reference} (KJV) {candidate.verse_text}")
         text = read_input("Preacher says: ")

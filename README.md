@@ -65,7 +65,7 @@ Press Enter on an empty line to stop. Each decision is saved in `decisions.log`.
 pytest
 ```
 
-The test suite has 58 tests, runs in under a second, and covers 98 % of the code.
+The test suite has 59 tests, runs in under a second, and covers 98 % of the code.
 To see which lines are covered, run:
 
 ```bash
