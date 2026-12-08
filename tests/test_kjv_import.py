@@ -1,9 +1,9 @@
-import pytest
 import json
 
-from wordit.kjv_import import clean_verse_text, build_books
+import pytest
+
 from wordit.bible import Bible
-from wordit.kjv_import import convert_file
+from wordit.kjv_import import build_books, clean_verse_text, convert_file
 
 
 @pytest.mark.parametrize(
