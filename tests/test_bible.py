@@ -1,8 +1,6 @@
 import pytest
 
-from wordit.bible import Bible, VerseNotFoundError
-
-SAMPLE_BIBLE = "tests/data/kjv_sample.json"
+from wordit.bible import VerseNotFoundError
 
 
 def test_verse_returns_text_for_valid_reference(bible):
