@@ -30,4 +30,4 @@ For example, "psalms 3:341" is detected but not suggested.
 | Verse ranges | "John 3:16 to 18" | Only the first verse is detected |
 | Passage names | "the prodigal son" | No link between story names and references |
 
-Each supported form has a test in `tests/test_reference_detection.py`.
+Each supported form has a test in `tests/unit/test_reference_detection.py`.
