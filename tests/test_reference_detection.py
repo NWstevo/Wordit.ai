@@ -40,4 +40,4 @@ def test_finds_several_references_in_order():
 
 def test_every_detected_book_exists_in_the_bible_data():
     kjv = Bible.from_file("data/kjv.json")
-    assert set(BOOKS) == set(kjv.data["books"])
+    assert list(kjv.data["books"]) == list(BOOKS)
