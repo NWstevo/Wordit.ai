@@ -65,7 +65,7 @@ Press Enter on an empty line to stop. Each decision is saved in `decisions.log`.
 pytest
 ```
 
-The test suite has 58 tests, runs in under a second, and covers 98 % of the code.
+The test suite has 59 tests, runs in under a second, and covers 98 % of the code.
 To see which lines are covered, run:
 
 ```bash
@@ -75,12 +75,18 @@ pytest --cov=wordit --cov-report=term-missing
 The two uncovered lines only start the program when a module is run directly
 (`if __name__ == "__main__":`). The code they call is tested.
 
-| Test type | Example in this project |
-| --- | --- |
-| Unit | Parsing "John 3:16" into book, chapter and verse |
-| Integration | Converting the KJV source file and reading it back with `Bible` |
-| End-to-end | A typed sentence travelling through the whole program to a live verse |
-| Labelled dataset | 25 real sermon sentences checked against the detector |
+The tests are grouped by type, one folder each:
+
+| Test type | Folder | Example in this project |
+| --- | --- | --- |
+| Unit | `tests/unit` | Parsing "John 3:16" into book, chapter and verse |
+| Integration | `tests/integration` | Converting the KJV source file and reading it back with `Bible` |
+| End-to-end | `tests/e2e` | A typed sentence travelling through the whole program to a live verse |
+| Labelled dataset | `tests/unit` | 25 real sermon sentences checked against the detector |
+
+Unit tests check one module in memory. Integration tests combine modules or use
+real files. End-to-end tests run the whole program through `main()`. To run one
+group only, name its folder, for example `pytest tests/unit`.
 
 The tests replace the keyboard and the clock with fakes, so they run without a
 person and give the same result every time.
